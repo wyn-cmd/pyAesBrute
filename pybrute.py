@@ -8,10 +8,15 @@ import pyAesCrypt
 def load_dictionary(dict_path):
     try:
         with open(dict_path, 'rb') as f:
-            return f.readlines()
+            lines = f.readlines()
     except OSError as e:
         print(f"Error: Could not read dictionary file '{dict_path}': {e}")
         sys.exit(1)
+    # reject a dictionary with no entries before starting the run
+    if not lines:
+        print(f"Error: Dictionary file '{dict_path}' is empty")
+        sys.exit(1)
+    return lines
 
 def main():
     if len(sys.argv) < 4:
