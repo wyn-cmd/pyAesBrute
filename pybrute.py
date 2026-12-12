@@ -12,6 +12,8 @@ def load_dictionary(dict_path):
     except OSError as e:
         print(f"Error: Could not read dictionary file '{dict_path}': {e}")
         sys.exit(1)
+    # ignore blank lines so they are not tried as passwords
+    lines = [line for line in lines if line.rstrip(b'\r\n')]
     # reject a dictionary with no entries before starting the run
     if not lines:
         print(f"Error: Dictionary file '{dict_path}' is empty")
