@@ -16,6 +16,10 @@ def load_dictionary(dict_path):
     if not lines:
         print(f"Error: Dictionary file '{dict_path}' is empty")
         sys.exit(1)
+    # reject a dictionary where every line is blank after dropping line endings
+    if not any(line.rstrip(b'\r\n') for line in lines):
+        print(f"Error: Dictionary file '{dict_path}' has no usable entries")
+        sys.exit(1)
     return lines
 
 def main():
