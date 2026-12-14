@@ -26,6 +26,14 @@ def main():
     dict_path = sys.argv[1]
     file_path = sys.argv[2]
     out_path = sys.argv[3]
+    try:
+        with open(file_path, 'rb') as f:
+            if not f.read(1):
+                print(f"Error: Encrypted file '{file_path}' is empty")
+                sys.exit(1)
+    except OSError as e:
+        print(f"Error: Could not read encrypted file '{file_path}': {e}")
+        sys.exit(1)
     buffer_size = 64 * 1024
 
     passwords = load_dictionary(dict_path)
